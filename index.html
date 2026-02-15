@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Bulltower - Professional Trading Platform with Real-time Market Data">
+    <meta name="keywords" content="trading, stocks, nifty, sensex, investment, bulltower">
+    <meta name="author" content="The Bulltower">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #ffd700;
+            --primary-blue: #00d4ff;
+            --success-green: #00ff88;
+            --error-red: #ff4444;
+            --warning-orange: #ff8800;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --glass-effect: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffd700;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--primary-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .logo-container::after {
+            content: '●';
+            color: var(--success-green);
+            font-size: 0.5rem;
+            position: absolute;
+            bottom: 5px;
+            right: -5px;
+            animation: pulse 2s infinite;
+        }
+
+        #logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            object-fit: cover;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        #logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .companyname {
+            line-height: 1.2;
+        }
+
+        .topcompany {
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .company {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Navigation */
+        .about {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .box-details {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .box-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .box-details:hover::before {
+            left: 100%;
+        }
+
+        .box-details:hover {
+            color: var(--primary-gold);
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .box-details i {
+            color: var(--primary-gold);
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .box-details:hover i {
+            transform: scale(1.2);
+        }
+
+        .box-details:focus-visible {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* Dashboard Section */
+        .trading-dashboard {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-gold);
+        }
+
+        .section-title::before {
+            left: -70px;
+        }
+
+        .section-title::after {
+            right: -70px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title::before,
+            .section-title::after {
+                width: 30px;
+            }
+            .section-title::before {
+                left: -40px;
+            }
+            .section-title::after {
+                right: -40px;
+            }
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: var(--success-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px var(--success-green);
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--success-green); }
+            50% { opacity: 0.5; transform: scale(1.2); box-shadow: 0 0 20px var(--success-green); }
+            100% { opacity: 1; transform: scale(1); box-shadow: 0 0 10px var(--success-green); }
+        }
+
+        /* Market Status Bar */
+        .market-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(5px);
+        }
+
+        .market-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .market-time i {
+            color: var(--primary-blue);
+        }
+
+        .market-badge {
+            background: var(--success-green);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Price Ticker */
+        .price-ticker {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        .ticker-item {
+            text-align: center;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(20px);
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .ticker-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .ticker-symbol {
+            font-weight: bold;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .ticker-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .ticker-change {
+            font-size: 0.9rem;
+            display: block;
+        }
+
+        .positive {
+            color: var(--success-green);
+        }
+
+        .negative {
+            color: var(--error-red);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .chart-card:hover::before {
+            opacity: 1;
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .chart-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-card h3 i {
+            color: var(--primary-gold);
+        }
+
+        .chart-placeholder {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        .placeholder-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .placeholder-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .placeholder-content p {
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder-content small {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        .performance-positive {
+            color: var(--success-green);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* Market News Section */
+        .market-news {
+            margin-top: 3rem;
+        }
+
+        .news-title {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-gold);
+        }
+
+        .news-time {
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-headline {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .news-source {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 4rem 0 1rem;
+            margin-top: auto;
+            border-top: 2px solid var(--primary-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-section:hover h3::after {
+            width: 100px;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links, .contact-info {
+            list-style: none;
+        }
+
+        .footer-links li, .contact-info li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-gold);
+            transform: translateX(20px);
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+
+        .contact-info li {
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-info li:hover {
+            transform: translateX(5px);
+            color: var(--primary-gold);
+        }
+
+        .contact-info i {
+            color: var(--primary-gold);
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .social-links a:hover::before {
+            left: 100%;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: #000;
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #888;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        /* Price Update Animation */
+        @keyframes priceFlash {
+            0% { background-color: transparent; }
+            30% { background-color: rgba(255, 215, 0, 0.3); transform: scale(1.05); }
+            100% { background-color: transparent; transform: scale(1); }
+        }
+
+        .price-updated {
+            animation: priceFlash 0.5s ease;
+        }
+
+        /* Mobile Menu Animation */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--primary-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-gold);
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 99;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (max-width: 950px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .about {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 2px solid var(--primary-gold);
+                backdrop-filter: blur(10px);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            .about.active {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+            
+            .box-details {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .company {
+                font-size: 1.2rem;
+            }
+            
+            .topcompany {
+                font-size: 0.8rem;
+            }
+            
+            body.menu-open {
+                overflow: hidden;
+            }
+
+            .market-status {
+                flex-direction: column;
+                gap: 0.5rem;
+                border-radius: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #logo {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .price-ticker {
+                padding: 1rem;
+            }
+            
+            .ticker-item {
+                padding: 0.8rem;
+            }
+            
+            .ticker-price {
+                font-size: 1.1rem;
+            }
+            
+            .dashboard-grid {
+                gap: 1.5rem;
+            }
+            
+            .chart-card {
+                padding: 1.5rem;
+            }
+            
+            .chart-placeholder {
+                height: 250px;
+            }
+            
+            .footer-grid {
+                gap: 2rem;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+                flex-direction: column;
+            }
+            
+            .price-ticker {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <title>The Bulltower - Professional Trading Platform</title>
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header class="header">
+        <div class="logo-container">
+            <img src="newlogo.jpg" id="logo" alt="The Bulltower Logo" onerror="this.src='https://via.placeholder.com/70x70?text=BULLTOWER'">
+            <div class="companyname">
+                <div class="topcompany">THE</div>
+                <div class="company">BULLTOWER</div>
+            </div>
+        </div>
+    
+        <nav class="about" id="mainNav" aria-label="Main navigation">
+            <a href="index.html" class="box-details"><i class="fa-solid fa-house"></i> HOME</a>
+            <a href="about.html" class="box-details"><i class="fa-solid fa-user"></i> ABOUT</a>
+            <a href="fteatures.html" class="box-details"><i class="fa-solid fa-star"></i> FEATURES</a>
+            <a href="dashboard.html" class="box-details"><i class="fa-solid fa-chart-line"></i> DASHBOARD</a>
+            <a href="trading-guide.html" class="box-details"><i class="fa-solid fa-book"></i> GUIDE</a>
+            <a href="contact.html" class="box-details"><i class="fa-solid fa-envelope"></i> CONTACT</a>
+        </nav>
+    
+        <div class="menu-toggle" id="menuToggle" aria-label="Toggle menu" role="button" tabindex="0">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+     
+    <main>
+        <section id="dashboard" class="trading-dashboard">
+            <div class="container">
+                <h1 class="section-title">Live Trading Dashboard</h1>
+                <p class="section-subtitle">
+                    <span class="live-indicator"></span>
+                    Real-time market data • Updated every 3 seconds
+                </p>
+                
+                <!-- Market Status Bar -->
+                <div class="market-status">
+                    <div class="market-time">
+                        <i class="fas fa-clock"></i>
+                        <span id="currentTime"></span>
+                    </div>
+                    <div class="market-time">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                    <span class="market-badge">MARKET OPEN</span>
+                </div>
+                
+                <div class="price-ticker">
+                    <div class="ticker-item" data-symbol="NIFTY">
+                        <span class="ticker-symbol">NIFTY 50</span>
+                        <span class="ticker-price">₹19,245.75</span>
+                        <span class="ticker-change positive">+125.30 (+0.65%)</span>
+                    </div>
+                    <div class="ticker-item" data-symbol="SENSEX">
+                        <span class="ticker-symbol">SENSEX</span>
+                        <span class="ticker-price">₹64,718.50</span>
+                        <span class="ticker-change positive">+428.75 (+0.67%)</span>
+                    </div>
+                    <div class="ticker-item" data-symbol="BANKNIFTY">
+                        <span class="ticker-symbol">BANK NIFTY</span>
+                        <span class="ticker-price">₹43,892.30</span>
+                        <span class="ticker-change negative">-234.60 (-0.53%)</span>
+                    </div>
+                    <div class="ticker-item" data-symbol="USDINR">
+                        <span class="ticker-symbol">USD/INR</span>
+                        <span class="ticker-price">₹83.12</span>
+                        <span class="ticker-change positive">+0.08 (+0.10%)</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Market Overview</h3>
+                        <div class="chart-placeholder">
+                            <div class="placeholder-content">
+                                <span class="placeholder-icon">📊</span>
+                                <p>Interactive Chart Area</p>
+                                <small>Real-time candlestick charts</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3><i class="fas fa-wallet"></i> Portfolio Performance</h3>
+                        <div class="chart-placeholder">
+                            <div class="placeholder-content">
+                                <span class="placeholder-icon">💰</span>
+                                <p>Portfolio Value: ₹2,50,000</p>
+                                <span class="performance-positive">+₹12,500 (+5.26%)</span>
+                                <small style="display: block; margin-top: 0.5rem;">Today's Gain: +₹2,300</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market News Section -->
+                <div class="market-news">
+                    <h2 class="news-title"><i class="fas fa-newspaper"></i> Market News</h2>
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <span class="news-time">5 min ago</span>
+                            <h3 class="news-headline">Nifty hits new all-time high on strong FII inflows</h3>
+                            <span class="news-source">Bloomberg</span>
+                        </div>
+                        <div class="news-card">
+                            <span class="news-time">15 min ago</span>
+                            <h3 class="news-headline">RBI keeps repo rate unchanged at 6.5%</h3>
+                            <span class="news-source">Reuters</span>
+                        </div>
+                        <div class="news-card">
+                            <span class="news-time">30 min ago</span>
+                            <h3 class="news-headline">IT sector leads rally as rupee strengthens</h3>
+                            <span class="news-source">Economic Times</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>THE BULLTOWER</h3>
+                    <p>A professional trading platform that helps you become a successful trader with real-time data and expert insights.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="trading-guide.html">Trading Guide</a></p>
+                    <p><a href="login.html">Market Analysis</a></p> 
+                    <p><a href="features.html">Features</a></p>
+                    <p><a href="contact.html">Support</a></p>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i>87848-41243</li>
+                        <li><i class="fas fa-envelope"></i> rklogixtech@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> jaipur , rajasthan</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 THE BULLTOWER. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--error-red);"></i> in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+// Wait for DOM to be fully loaded
+document.addEventListener("DOMContentLoaded", () => {
+    // Cache DOM elements
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+    const body = document.body;
+    const navLinks = document.querySelectorAll('.box-details');
+    const cards = document.querySelectorAll('.chart-card');
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    const backToTop = document.getElementById('backToTop');
+    const tickerItems = document.querySelectorAll('.ticker-item');
+
+    // Update date and time
+    function updateDateTime() {
+        const now = new Date();
+        const timeElement = document.getElementById('currentTime');
+        const dateElement = document.getElementById('currentDate');
+        
+        if (timeElement) {
+            timeElement.textContent = now.toLocaleTimeString('en-IN', { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: true 
+            });
+        }
+        
+        if (dateElement) {
+            dateElement.textContent = now.toLocaleDateString('en-IN', { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+        }
+    }
+    
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    // ========== MOBILE MENU FUNCTIONALITY ==========
+    if (menuToggle && mainNav) {
+        // Toggle menu
+        menuToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleMobileMenu(mainNav, menuToggle, body);
+        });
+
+        // Handle keyboard events for menu toggle
+        menuToggle.addEventListener("keydown", (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMobileMenu(mainNav, menuToggle, body);
+            }
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+                closeMobileMenu(mainNav, menuToggle, body);
+            }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                closeMobileMenu(mainNav, menuToggle, body);
+            }
+        });
+
+        // Handle window resize with debounce
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (window.innerWidth > 950) {
+                    closeMobileMenu(mainNav, menuToggle, body);
+                }
+            }, 250);
+        });
+    }
+
+    // ========== BACK TO TOP BUTTON ==========
+    if (backToTop) {
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // ========== ACTIVE PAGE HIGHLIGHTING ==========
+    highlightActivePage(navLinks);
+
+    // ========== SCROLL ANIMATIONS ==========
+    initializeScrollAnimations();
+
+    // ========== HOVER EFFECTS ==========
+    initializeHoverEffects(cards);
+
+    // ========== SMOOTH SCROLLING ==========
+    initializeSmoothScroll(anchorLinks, mainNav, menuToggle, body);
+
+    // ========== TOUCH EVENT HANDLING ==========
+    initializeTouchHandling();
+
+    // ========== TICKER ITEM CLICK ==========
+    tickerItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const symbol = item.getAttribute('data-symbol');
+            alert(`${symbol} details would open here in the full version.`);
+        });
+    });
+});
+
+// ========== HELPER FUNCTIONS ==========
+
+// Toggle mobile menu
+function toggleMobileMenu(mainNav, menuToggle, body) {
+    mainNav.classList.toggle("active");
+    const icon = menuToggle.querySelector('i');
+    
+    if (mainNav.classList.contains('active')) {
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-times');
+        body.style.overflow = 'hidden';
+        body.classList.add('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+    } else {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+        body.style.overflow = '';
+        body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+}
+
+// Close mobile menu
+function closeMobileMenu(mainNav, menuToggle, body) {
+    mainNav.classList.remove('active');
+    const icon = menuToggle.querySelector('i');
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+    body.style.overflow = '';
+    body.classList.remove('menu-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+}
+
+// Highlight active page in navigation
+function highlightActivePage(navLinks) {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    
+    navLinks.forEach(link => {
+        const linkHref = link.getAttribute('href');
+        if (linkHref === currentPage) {
+            link.style.color = 'var(--primary-gold)';
+            link.style.background = 'rgba(255, 215, 0, 0.1)';
+            link.setAttribute('aria-current', 'page');
+        }
+    });
+}
+
+// Initialize scroll animations with Intersection Observer
+function initializeScrollAnimations() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe elements for fade-in animation
+    document.querySelectorAll('.chart-card, .ticker-item, .news-card').forEach(el => {
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(el);
+    });
+}
+
+// Initialize hover effects
+function initializeHoverEffects(cards) {
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+}
+
+// Initialize smooth scrolling for anchor links
+function initializeSmoothScroll(anchorLinks, mainNav, menuToggle, body) {
+    anchorLinks.forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                // Close mobile menu if open
+                if (mainNav && mainNav.classList.contains('active')) {
+                    closeMobileMenu(mainNav, menuToggle, body);
+                }
+                
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+}
+
+// Initialize touch event handling
+function initializeTouchHandling() {
+    document.addEventListener('touchstart', function() {}, {passive: true});
+}
+
+// ========== REAL-TIME PRICE UPDATES ==========
+function updatePrices() {
+    const tickerItems = document.querySelectorAll('.ticker-item');
+    
+    tickerItems.forEach(item => {
+        const priceElement = item.querySelector('.ticker-price');
+        const changeElement = item.querySelector('.ticker-change');
+        const symbolElement = item.querySelector('.ticker-symbol');
+        
+        if (priceElement && changeElement && symbolElement) {
+            const symbol = symbolElement.textContent;
+            
+            // Parse current price
+            let currentPrice = parseFloat(priceElement.textContent
+                .replace('₹', '')
+                .replace(/,/g, ''));
+            
+            if (isNaN(currentPrice)) return; // Skip if price is invalid
+            
+            // Generate random change (more realistic for demo)
+            const changePercent = (Math.random() - 0.5) * 1.5; // -0.75% to +0.75%
+            const changeAmount = currentPrice * (changePercent / 100);
+            const newPrice = Math.max(0, currentPrice + changeAmount); // Prevent negative prices
+            
+            // Add animation class
+            priceElement.classList.add('price-updated');
+            setTimeout(() => {
+                priceElement.classList.remove('price-updated');
+            }, 500);
+            
+            // Format and update price
+            if (symbol.includes('USD/INR')) {
+                priceElement.textContent = '₹' + newPrice.toFixed(2);
+            } else {
+                priceElement.textContent = '₹' + newPrice.toLocaleString('en-IN', {
+                    maximumFractionDigits: 2,
+                    minimumFractionDigits: 2
+                });
+            }
+            
+            // Update change indicator
+            const isPositive = changePercent > 0;
+            changeElement.textContent = `${isPositive ? '+' : ''}${changeAmount.toFixed(2)} (${changePercent > 0 ? '+' : ''}${changePercent.toFixed(2)}%)`;
+            changeElement.className = `ticker-change ${isPositive ? 'positive' : 'negative'}`;
+        }
+    });
+}
+
+// Start price updates (with error handling)
+let priceUpdateInterval;
+try {
+    // Clear any existing interval
+    if (priceUpdateInterval) {
+        clearInterval(priceUpdateInterval);
+    }
+    // Start new interval
+    priceUpdateInterval = setInterval(updatePrices, 3000);
+} catch (error) {
+    console.error('Failed to start price updates:', error);
+}
+
+// ========== LOADING ANIMATION ==========
+window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+    
+    // Show welcome message
+    setTimeout(() => {
+        console.log('Welcome to The Bulltower Trading Platform!');
+    }, 1000);
+});
+
+// ========== CLEANUP ON PAGE UNLOAD ==========
+window.addEventListener('beforeunload', () => {
+    if (priceUpdateInterval) {
+        clearInterval(priceUpdateInterval);
+    }
+});
+
+// ========== ERROR HANDLING FOR IMAGES ==========
+document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+        this.src = 'https://via.placeholder.com/70x70?text=BULLTOWER';
+    });
+});
+    </script>
+</body>
+</html>

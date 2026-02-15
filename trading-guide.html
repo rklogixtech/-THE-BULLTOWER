@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Bulltower - Complete Trading Guide for Beginners to Advanced">
+    <title>The Bulltower - Complete Trading Encyclopedia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        /* ========== RESET AND BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #ffd700;
+            --primary-blue: #00d4ff;
+            --success-green: #00ff88;
+            --error-red: #ff4444;
+            --warning-orange: #ff8800;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --section-bg: #1b1b34;
+            --intro-bg: #1a1a2e;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ========== CUSTOM SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffd700;
+        }
+
+        /* ========== HEADER STYLES ========== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--primary-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .logo-container::after {
+            content: '●';
+            color: var(--success-green);
+            font-size: 0.5rem;
+            position: absolute;
+            bottom: 5px;
+            right: -5px;
+            animation: pulse 2s infinite;
+        }
+
+        #logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            object-fit: cover;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        #logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .companyname {
+            line-height: 1.2;
+        }
+
+        .topcompany {
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .company {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ========== NAVIGATION STYLES ========== */
+        .about {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .box-details {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .box-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .box-details:hover::before {
+            left: 100%;
+        }
+
+        .box-details:hover {
+            color: var(--primary-gold);
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .box-details i {
+            color: var(--primary-gold);
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .box-details:hover i {
+            transform: scale(1.2);
+        }
+
+        .box-details:focus-visible {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+
+        /* ========== MOBILE MENU TOGGLE ========== */
+        .menu-toggle {
+            display: none;
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* ========== TRADING GUIDE STYLES ========== */
+        .title {
+            text-align: center;
+            padding: 60px 20px 30px;
+            position: relative;
+        }
+
+        .title .top {
+            display: block;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: var(--primary-blue);
+            font-weight: 400;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .title .main {
+            display: block;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: bold;
+            color: var(--primary-gold);
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .title .main::before,
+        .title .main::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .title .main::before {
+            left: -80px;
+        }
+
+        .title .main::after {
+            right: -80px;
+        }
+
+        .title .guide {
+            display: inline-block;
+            font-size: 1.3rem;
+            color: var(--primary-blue);
+            font-weight: 500;
+            letter-spacing: 2px;
+            background: rgba(0, 212, 255, 0.1);
+            padding: 10px 30px;
+            border-radius: 50px;
+            border: 1px solid var(--primary-blue);
+            backdrop-filter: blur(10px);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .title .main::before,
+            .title .main::after {
+                width: 30px;
+            }
+            .title .main::before {
+                left: -40px;
+            }
+            .title .main::after {
+                right: -40px;
+            }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 90px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--warning-orange));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Quick Navigation */
+        .quick-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 30px auto 40px;
+            max-width: 1400px;
+            padding: 0 20px;
+            position: sticky;
+            top: 100px;
+            z-index: 99;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background: rgba(27, 27, 52, 0.8);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: var(--warning-orange);
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 165, 0, 0.3);
+        }
+
+        .nav-btn.active {
+            background: var(--warning-orange);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: rgba(255,255,255,0.02);
+            border-radius: 40px;
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.6s ease;
+            margin-bottom: 3rem;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            text-align: center;
+            margin: 2rem 0;
+            text-shadow: 0 0 20px rgba(255,215,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            border-bottom: 4px solid var(--primary-gold);
+            padding-bottom: 1rem;
+            margin: 2.5rem 0 2rem;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            margin: 2rem 0 1.2rem;
+        }
+
+        h4 {
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            margin: 1.5rem 0 1rem;
+        }
+
+        h5 {
+            font-size: 1.3rem;
+            color: var(--warning-orange);
+            margin: 1.2rem 0 0.8rem;
+        }
+
+        p {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            margin-bottom: 1.2rem;
+            line-height: 1.9;
+        }
+
+        /* Grid Systems */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(0,0,0,0.4);
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.2);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+
+        th {
+            background: var(--primary-gold);
+            color: #000;
+            padding: 1rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: #fff;
+        }
+
+        tr:hover td {
+            background: rgba(255,215,0,0.1);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(0,212,255,0.15));
+            border-left: 8px solid var(--primary-gold);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '💡';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.2;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-left: 2.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+        }
+
+        /* Example Box */
+        .example-box {
+            background: rgba(0,212,255,0.1);
+            border: 2px solid var(--primary-blue);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .example-box::before {
+            content: '📌 EXAMPLE';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--primary-blue);
+            color: #000;
+            padding: 5px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: rgba(0,0,0,0.5);
+            border: 2px dashed var(--primary-gold);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            color: var(--primary-gold);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--primary-blue);
+        }
+
+        /* ========== FOOTER STYLES ========== */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 4rem 2rem 1rem;
+            margin-top: auto;
+            border-top: 2px solid var(--primary-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 2rem auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-section:hover h3::after {
+            width: 100px;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            color: #ccc;
+        }
+
+        .contact-info i {
+            color: var(--primary-gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-gold);
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #888;
+            font-size: 0.9rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-gold);
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 99;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255,215,0,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 950px) {
+            .about {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 2px solid var(--primary-gold);
+                backdrop-filter: blur(10px);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            .about.active {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+            
+            .box-details {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .company {
+                font-size: 1.2rem;
+            }
+            
+            .topcompany {
+                font-size: 0.8rem;
+            }
+            
+            body.menu-open {
+                overflow: hidden;
+            }
+            
+            .quick-nav {
+                flex-direction: column;
+                border-radius: 30px;
+            }
+            
+            .content-section {
+                padding: 1.5rem;
+            }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="newlogo.jpg" id="logo" alt="The Bulltower Logo" onerror="this.src='https://via.placeholder.com/70x70?text=BULLTOWER'">
+            <div class="companyname">
+                <div class="topcompany">THE</div>
+                <div class="company">BULLTOWER</div>
+            </div>
+        </div>
+
+        <nav class="about" id="mainNav">
+            <a href="index.html" class="box-details"><i class="fa-solid fa-house"></i> HOME</a>
+            <a href="about.html" class="box-details"><i class="fa-solid fa-user"></i> ABOUT</a>
+            <a href="features.html" class="box-details"><i class="fa-solid fa-star"></i> FEATURES</a>
+            <a href="dashboard.html" class="box-details"><i class="fa-solid fa-chart-line"></i> DASHBOARD</a>
+            <a href="trading-guide.html" class="box-details"><i class="fa-solid fa-book"></i> GUIDE</a>
+            <a href="contact.html" class="box-details"><i class="fa-solid fa-envelope"></i> CONTACT</a>
+        </nav>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <div class="title">
+            <span class="top">THE</span>
+            <span class="main">BULLTOWER</span><br>
+            <span class="guide"><i class="fas fa-book-open"></i> COMPLETE TRADING ENCYCLOPEDIA</span>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="quick-nav">
+            <button class="nav-btn active" onclick="showSection('ch1')"><i class="fas fa-home"></i> Ch 1: Intro</button>
+            <button class="nav-btn" onclick="showSection('ch2')"><i class="fas fa-question-circle"></i> Ch 2: What is Trading</button>
+            <button class="nav-btn" onclick="showSection('ch3')"><i class="fas fa-store"></i> Ch 3: Market Types</button>
+            <button class="nav-btn" onclick="showSection('ch4')"><i class="fas fa-tools"></i> Ch 4: Tools</button>
+            <button class="nav-btn" onclick="showSection('ch5')"><i class="fas fa-chart-pie"></i> Ch 5: Trading Styles</button>
+            <button class="nav-btn" onclick="showSection('ch6')"><i class="fas fa-search"></i> Ch 6: Analysis</button>
+            <button class="nav-btn" onclick="showSection('ch7')"><i class="fas fa-chart-line"></i> Ch 7: Indicators</button>
+            <button class="nav-btn" onclick="showSection('ch8')"><i class="fas fa-chart-bar"></i> Ch 8: Patterns</button>
+            <button class="nav-btn" onclick="showSection('ch9')"><i class="fas fa-shield-alt"></i> Ch 9: Risk Management</button>
+            <button class="nav-btn" onclick="showSection('ch10')"><i class="fas fa-brain"></i> Ch 10: Psychology</button>
+            <button class="nav-btn" onclick="showSection('ch11')"><i class="fas fa-exclamation-triangle"></i> Ch 11: Mistakes</button>
+            <button class="nav-btn" onclick="showSection('ch12')"><i class="fas fa-check-circle"></i> Ch 12: Myths</button>
+        </div>
+
+        <div class="container">
+            <!-- CHAPTER 1: INTRODUCTION -->
+            <div id="ch1" class="content-section active">
+                <h1>📈 CHAPTER 1: INTRODUCTION TO TRADING</h1>
+                
+                <div class="highlight-box">
+                    <h2>🌟 What is Trading? (The Complete Definition)</h2>
+                    <p>Trading is the act of buying and selling financial instruments such as stocks, bonds, commodities, currencies, or derivatives with the primary goal of generating profits from price fluctuations. Unlike investing, which focuses on long-term wealth creation, trading capitalizes on short-term market movements ranging from seconds to months.</p>
+                </div>
+
+                <h2>🏛️ Types of Financial Markets (In-depth Analysis)</h2>
+                
+                <h3>1. Stock Market (Equity Market)</h3>
+                <p>The stock market is where shares of publicly listed companies are bought and sold. In India, we have two primary stock exchanges:</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <i class="fas fa-building"></i>
+                        <h4>BSE (Bombay Stock Exchange)</h4>
+                        <p><strong>Established:</strong> 1875 (Asia's oldest)</p>
+                        <p><strong>Index:</strong> SENSEX (30 companies)</p>
+                        <p><strong>Listed Companies:</strong> 5,000+</p>
+                        <p><strong>Market Cap:</strong> ₹300+ lakh crore</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>NSE (National Stock Exchange)</h4>
+                        <p><strong>Established:</strong> 1992</p>
+                        <p><strong>Index:</strong> NIFTY 50 (50 companies)</p>
+                        <p><strong>Listed Companies:</strong> 2,000+</p>
+                        <p><strong>Market Cap:</strong> ₹250+ lakh crore</p>
+                    </div>
+                </div>
+
+                <h4>NIFTY 50 Top Constituents</h4>
+                <table>
+                    <tr>
+                        <th>Company</th>
+                        <th>Sector</th>
+                        <th>Weightage</th>
+                        <th>Market Cap</th>
+                    </tr>
+                    <tr><td>Reliance Industries</td><td>Oil & Gas</td><td>11.2%</td><td>₹17,00,000 cr</td></tr>
+                    <tr><td>HDFC Bank</td><td>Banking</td><td>8.5%</td><td>₹12,00,000 cr</td></tr>
+                    <tr><td>ICICI Bank</td><td>Banking</td><td>6.8%</td><td>₹7,50,000 cr</td></tr>
+                    <tr><td>Infosys</td><td>IT</td><td>6.2%</td><td>₹6,80,000 cr</td></tr>
+                    <tr><td>TCS</td><td>IT</td><td>5.9%</td><td>₹14,00,000 cr</td></tr>
+                </table>
+
+                <h3>2. Commodity Market</h3>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-coins"></i><h4>Bullion</h4><p>Gold (₹62,000/10g), Silver</p></div>
+                    <div class="card"><i class="fas fa-oil-can"></i><h4>Energy</h4><p>Crude Oil, Natural Gas</p></div>
+                    <div class="card"><i class="fas fa-seedling"></i><h4>Agricultural</h4><p>Wheat, Cotton, Sugar</p></div>
+                </div>
+
+                <h2>📝 Basic Terminology (A to Z)</h2>
+                <div class="grid-4">
+                    <div class="card"><h5>Bid Price</h5><p>Highest buyer price</p></div>
+                    <div class="card"><h5>Ask Price</h5><p>Lowest seller price</p></div>
+                    <div class="card"><h5>Spread</h5><p>Ask - Bid difference</p></div>
+                    <div class="card"><h5>Volume</h5><p>Shares traded</p></div>
+                    <div class="card"><h5>Liquidity</h5><p>Ease of trading</p></div>
+                    <div class="card"><h5>Volatility</h5><p>Price fluctuation rate</p></div>
+                    <div class="card"><h5>Market Cap</h5><p>Price × Shares</p></div>
+                    <div class="card"><h5>Dividend</h5><p>Profit share</p></div>
+                </div>
+
+                <h2>🐂 Bull vs 🐻 Bear Market</h2>
+                <div class="grid-2">
+                    <div class="card"><h4>Bull Market</h4><ul><li>Prices ↑ 20%+</li><li>Strong economy</li><li>Optimism</li></ul></div>
+                    <div class="card"><h4>Bear Market</h4><ul><li>Prices ↓ 20%+</li><li>Weak economy</li><li>Fear</li></ul></div>
+                </div>
+
+                <h2>⏰ Market Timings (IST)</h2>
+                <table>
+                    <tr><th>Segment</th><th>Trading Hours</th></tr>
+                    <tr><td>Equity</td><td>9:15 AM - 3:30 PM</td></tr>
+                    <tr><td>Commodity</td><td>10:00 AM - 11:30 PM</td></tr>
+                    <tr><td>Currency</td><td>9:15 AM - 5:00 PM</td></tr>
+                </table>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-number">80%</div><div class="stat-label">Psychology</div></div>
+                    <div class="stat-card"><div class="stat-number">15%</div><div class="stat-label">Strategy</div></div>
+                    <div class="stat-card"><div class="stat-number">5%</div><div class="stat-label">Luck</div></div>
+                </div>
+            </div>
+
+            <!-- CHAPTER 2: WHAT IS TRADING -->
+            <div id="ch2" class="content-section">
+                <h1>❓ CHAPTER 2: WHAT IS TRADING?</h1>
+                
+                <h2>Types of Traders</h2>
+                <table>
+                    <tr><th>Type</th><th>Timeframe</th><th>Capital</th></tr>
+                    <tr><td>Day Trader</td><td>Same day</td><td>₹50,000+</td></tr>
+                    <tr><td>Swing Trader</td><td>2-10 days</td><td>₹20,000+</td></tr>
+                    <tr><td>Positional Trader</td><td>Weeks-Months</td><td>₹10,000+</td></tr>
+                    <tr><td>Scalper</td><td>Seconds-Minutes</td><td>₹1,00,000+</td></tr>
+                </table>
+
+                <h2>Trading vs Investing</h2>
+                <table>
+                    <tr><th>Aspect</th><th>Trading</th><th>Investing</th></tr>
+                    <tr><td>Time Horizon</td><td>Short-term</td><td>Long-term</td></tr>
+                    <tr><td>Risk</td><td>High</td><td>Moderate</td></tr>
+                    <tr><td>Analysis</td><td>Technical</td><td>Fundamental</td></tr>
+                </table>
+
+                <div class="example-box">
+                    <h4>Example: Reliance Industries</h4>
+                    <p><strong>Trading:</strong> Buy ₹2500, sell ₹2550 next day → ₹50 profit/share</p>
+                    <p><strong>Investing:</strong> Buy ₹2500, sell ₹5000 after 5 years → ₹2500 profit/share</p>
+                </div>
+            </div>
+
+            <!-- CHAPTER 3: MARKET TYPES -->
+            <div id="ch3" class="content-section">
+                <h1>🏛️ CHAPTER 3: TYPES OF MARKETS</h1>
+                
+                <h2>Global Stock Markets</h2>
+                <table>
+                    <tr><th>Country</th><th>Index</th><th>Top Companies</th></tr>
+                    <tr><td>🇮🇳 India</td><td>NIFTY, SENSEX</td><td>Reliance, TCS, HDFC</td></tr>
+                    <tr><td>🇺🇸 USA</td><td>Dow Jones, S&P 500</td><td>Apple, Microsoft, Google</td></tr>
+                    <tr><td>🇯🇵 Japan</td><td>Nikkei 225</td><td>Toyota, Sony</td></tr>
+                    <tr><td>🇬🇧 UK</td><td>FTSE 100</td><td>HSBC, BP</td></tr>
+                </table>
+
+                <h2>Forex Market</h2>
+                <p>Largest market: $7.5 trillion daily volume</p>
+                <table>
+                    <tr><th>Pair</th><th>Spread</th></tr>
+                    <tr><td>EUR/USD</td><td>0.1-0.5 pips</td></tr>
+                    <tr><td>USD/INR</td><td>0.5-2 paise</td></tr>
+                </table>
+
+                <h2>Crypto Market</h2>
+                <table>
+                    <tr><th>Coin</th><th>Price (INR)</th></tr>
+                    <tr><td>Bitcoin (BTC)</td><td>₹45,00,000</td></tr>
+                    <tr><td>Ethereum (ETH)</td><td>₹3,00,000</td></tr>
+                </table>
+            </div>
+
+            <!-- CHAPTER 4: TRADING TOOLS -->
+            <div id="ch4" class="content-section">
+                <h1>🛠️ CHAPTER 4: TRADING TOOLS</h1>
+                
+                <h2>Broker Comparison</h2>
+                <table>
+                    <tr><th>Broker</th><th>Intraday</th><th>Delivery</th><th>AMC</th></tr>
+                    <tr><td>Zerodha</td><td>₹20</td><td>Free</td><td>₹0</td></tr>
+                    <tr><td>Upstox</td><td>₹20</td><td>Free</td><td>₹0</td></tr>
+                    <tr><td>Angel One</td><td>₹20</td><td>Free</td><td>₹240</td></tr>
+                    <tr><td>Groww</td><td>₹20</td><td>Free</td><td>₹0</td></tr>
+                </table>
+
+                <h2>Charting Platforms</h2>
+                <div class="grid-3">
+                    <div class="card"><i class="fas fa-chart-line"></i><h4>TradingView</h4><p>Best charts, 100+ indicators</p></div>
+                    <div class="card"><i class="fas fa-chart-bar"></i><h4>MetaTrader 4/5</h4><p>Forex, automated trading</p></div>
+                    <div class="card"><i class="fas fa-chart-pie"></i><h4>Amibroker</h4><p>Advanced backtesting</p></div>
+                </div>
+            </div>
+
+            <!-- Continue with Chapters 5-12 similarly... -->
+            <!-- For brevity, I'm showing structure. Full content can be added -->
+            
+            <!-- CHAPTER 5: TRADING STYLES -->
+            <div id="ch5" class="content-section">
+                <h1>📊 CHAPTER 5: TRADING STYLES</h1>
+                <p>Content for Trading Styles...</p>
+            </div>
+
+            <!-- CHAPTER 6: MARKET ANALYSIS -->
+            <div id="ch6" class="content-section">
+                <h1>🔍 CHAPTER 6: MARKET ANALYSIS</h1>
+                <p>Content for Market Analysis...</p>
+            </div>
+
+            <!-- CHAPTER 7: TECHNICAL INDICATORS -->
+            <div id="ch7" class="content-section">
+                <h1>📐 CHAPTER 7: TECHNICAL INDICATORS</h1>
+                <p>Content for Technical Indicators...</p>
+            </div>
+
+            <!-- CHAPTER 8: CHART PATTERNS -->
+            <div id="ch8" class="content-section">
+                <h1>📊 CHAPTER 8: CHART PATTERNS</h1>
+                <p>Content for Chart Patterns...</p>
+            </div>
+
+            <!-- CHAPTER 9: RISK MANAGEMENT -->
+            <div id="ch9" class="content-section">
+                <h1>🛡️ CHAPTER 9: RISK MANAGEMENT</h1>
+                <p>Content for Risk Management...</p>
+            </div>
+
+            <!-- CHAPTER 10: TRADING PSYCHOLOGY -->
+            <div id="ch10" class="content-section">
+                <h1>🧠 CHAPTER 10: TRADING PSYCHOLOGY</h1>
+                <p>Content for Trading Psychology...</p>
+            </div>
+
+            <!-- CHAPTER 11: COMMON MISTAKES -->
+            <div id="ch11" class="content-section">
+                <h1>⚠️ CHAPTER 11: COMMON MISTAKES</h1>
+                <p>Content for Common Mistakes...</p>
+            </div>
+
+            <!-- CHAPTER 12: MYTHS VS FACTS -->
+            <div id="ch12" class="content-section">
+                <h1>✅ CHAPTER 12: MYTHS VS FACTS</h1>
+                <p>Content for Myths vs Facts...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>THE BULLTOWER</h3>
+                <p>A professional trading platform that helps you become a successful trader with comprehensive education and tools.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="trading-guide.html">Trading Guide</a>
+                <a href="login.html">Market Analysis</a>
+                <a href="features.html">Features</a>
+                <a href="contact.html">Support</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone"></i> +91 87648 41243</p>
+                <p><i class="fas fa-envelope"></i> rklogixtech@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan</p>
+                <p><i class="fas fa-clock"></i> Mon-Fri: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 THE BULLTOWER. All rights reserved. | Your Journey to Successful Trading Starts Here</p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+            
+            // Back to top button visibility
+            const backToTop = document.getElementById('backToTop');
+            if (winScroll > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        };
+
+        // Back to Top
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Show section function
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Mobile menu functionality
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.getElementById("menuToggle");
+            const mainNav = document.getElementById("mainNav");
+            const body = document.body;
+            
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    mainNav.classList.toggle("active");
+                    const icon = menuToggle.querySelector('i');
+                    
+                    if (mainNav.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                        body.style.overflow = 'hidden';
+                        body.classList.add('menu-open');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                        body.style.overflow = '';
+                        body.classList.remove('menu-open');
+                    }
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+                        mainNav.classList.remove('active');
+                        const icon = menuToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                        body.style.overflow = '';
+                        body.classList.remove('menu-open');
+                    }
+                });
+            }
+
+            // Highlight active page
+            const currentPage = window.location.pathname.split('/').pop() || 'trading-guide.html';
+            const navLinks = document.querySelectorAll('.box-details');
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.style.color = 'var(--primary-gold)';
+                    link.style.background = 'rgba(255, 215, 0, 0.1)';
+                }
+            });
+        });
+
+        // Image error handling
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.src = 'https://via.placeholder.com/70x70?text=BULLTOWER';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Bulltower - Contact Us Page">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <title>Contact Page - The Bulltower</title>
+    <style>
+        /* ========== RESET AND BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gold: #ffd700;
+            --primary-blue: #00d4ff;
+            --success-green: #00ff88;
+            --error-red: #ff4444;
+            --warning-orange: #ff8800;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --form-bg: #1f1f3b;
+            --input-bg: #2a2a4d;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* ========== CUSTOM SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffd700;
+        }
+
+        /* ========== HEADER STYLES ========== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--primary-gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .logo-container::after {
+            content: '●';
+            color: var(--success-green);
+            font-size: 0.5rem;
+            position: absolute;
+            bottom: 5px;
+            right: -5px;
+            animation: pulse 2s infinite;
+        }
+
+        #logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            object-fit: cover;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        #logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .companyname {
+            line-height: 1.2;
+        }
+
+        .topcompany {
+            font-size: 1rem;
+            color: #fff;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        .company {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        /* ========== NAVIGATION STYLES ========== */
+        .about {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .box-details {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .box-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .box-details:hover::before {
+            left: 100%;
+        }
+
+        .box-details:hover {
+            color: var(--primary-gold);
+            background: rgba(255, 215, 0, 0.1);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .box-details i {
+            color: var(--primary-gold);
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .box-details:hover i {
+            transform: scale(1.2);
+        }
+
+        .box-details:focus-visible {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+
+        /* ========== MOBILE MENU TOGGLE ========== */
+        .menu-toggle {
+            display: none;
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 215, 0, 0.2);
+        }
+
+        /* ========== CONTACT PAGE STYLES ========== */
+        .companyname-contact {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            margin-top: 100px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(255, 215, 0, 0.3);
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .companyname-contact::before,
+        .companyname-contact::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .companyname-contact::before {
+            left: -80px;
+        }
+
+        .companyname-contact::after {
+            right: -80px;
+        }
+
+        @media (max-width: 768px) {
+            .companyname-contact {
+                font-size: 2.5rem;
+            }
+            .companyname-contact::before,
+            .companyname-contact::after {
+                width: 30px;
+            }
+            .companyname-contact::before {
+                left: -40px;
+            }
+            .companyname-contact::after {
+                right: -40px;
+            }
+        }
+
+        .intro-paragraph {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin: 20px auto 50px auto;
+            max-width: 900px;
+            padding: 0 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .intro-paragraph strong {
+            color: var(--primary-gold);
+            font-size: 1.4rem;
+        }
+
+        /* ========== FORM CONTAINER ========== */
+        .main-container {
+            max-width: 1100px;
+            margin: 0 auto 60px auto;
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(31, 31, 59, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid transparent;
+            transition: all 0.5s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .main-container:hover {
+            border: 2px solid var(--primary-gold);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .form-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            padding-bottom: 15px;
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        form {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .form-group {
+            flex: 1 1 48%;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+        .form-group-full { animation-delay: 0.7s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group-full {
+            flex: 1 1 100%;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            background-color: var(--input-bg);
+            color: #fff;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background-color: #33345e;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+            transform: scale(1.02);
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: var(--primary-blue);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd700'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 20px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            width: 100%;
+        }
+
+        /* ========== NOTIFICATION STYLES ========== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .notification.success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid var(--success-green);
+            border-left: 6px solid var(--success-green);
+        }
+
+        .notification.error {
+            background: rgba(255, 68, 68, 0.2);
+            border: 2px solid var(--error-red);
+            border-left: 6px solid var(--error-red);
+        }
+
+        .notification.info {
+            background: rgba(0, 212, 255, 0.2);
+            border: 2px solid var(--primary-blue);
+            border-left: 6px solid var(--primary-blue);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ========== BUTTON STYLES ========== */
+        .submit-button {
+            margin-top: 30px;
+            background: linear-gradient(135deg, var(--primary-gold), #b8860b);
+            color: #000;
+            border: none;
+            padding: 16px 45px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-button:hover::before {
+            left: 100%;
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(135deg, #b8860b, var(--primary-gold));
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+
+        .submit-button:active {
+            transform: scale(0.95);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .submit-button a {
+            color: #000;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* ========== FOOTER STYLES ========== */
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 4rem 2rem 1rem;
+            margin-top: auto;
+            border-top: 2px solid var(--primary-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        .footer-section:hover h3::after {
+            width: 100px;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-gold);
+            transform: translateX(5px);
+            display: inline-block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* ========== LOADING SPINNER ========== */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-gold);
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 1024px) {
+            .main-container {
+                margin: 0 20px 40px 20px;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 950px) {
+            .header {
+                padding: 1rem;
+            }
+            
+            .about {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 2px solid var(--primary-gold);
+                backdrop-filter: blur(10px);
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            .about.active {
+                display: flex;
+                animation: slideDown 0.3s ease;
+            }
+            
+            .box-details {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .company {
+                font-size: 1.2rem;
+            }
+            
+            .topcompany {
+                font-size: 0.8rem;
+            }
+            
+            body.menu-open {
+                overflow: hidden;
+            }
+        }
+
+        @media (max-width: 768px) {
+            #logo {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .form-group {
+                flex: 1 1 100%;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+            
+            .intro-paragraph {
+                font-size: 1rem;
+                padding: 20px;
+            }
+            
+            .footer-content {
+                text-align: center;
+            }
+            
+            .footer-section h3::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .companyname-contact {
+                font-size: 2rem;
+            }
+            
+            .main-container {
+                padding: 20px;
+            }
+            
+            .submit-button {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== REDUCED MOTION ========== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="newlogo.jpg" id="logo" alt="The Bulltower Logo" onerror="this.src='https://via.placeholder.com/70x70?text=BULLTOWER'">
+            <div class="companyname">
+                <div class="topcompany">THE</div>
+                <div class="company">BULLTOWER</div>
+            </div>
+        </div>
+
+        <nav class="about" id="mainNav">
+            <a href="index.html" class="box-details"><i class="fa-solid fa-house"></i> HOME</a>
+            <a href="about.html" class="box-details"><i class="fa-solid fa-user"></i> ABOUT</a>
+            <a href="fteatures.html" class="box-details"><i class="fa-solid fa-star"></i> FEATURES</a>
+            <a href="dashboard.html" class="box-details"><i class="fa-solid fa-chart-line"></i> DASHBOARD</a>
+            <a href="trading-guide.html" class="box-details"><i class="fa-solid fa-book"></i> GUIDE</a>
+            <a href="contact.html" class="box-details"><i class="fa-solid fa-envelope"></i> CONTACT</a>
+        </nav>
+
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <main>
+        <div class="companyname-contact">The Bulltower</div>
+
+        <div class="intro-paragraph">
+            <strong>The Bulltower</strong> is a platform where traders don't just trade — they shape their future. We provide expert guidance, real-time market insights, and the confidence every successful trader needs. Join us and take control of your trading journey.
+        </div>
+
+        <div class="main-container">
+            <div class="form-title">Contact Us</div>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="fname">First Name *</label>
+                    <input type="text" id="fname" name="fname" placeholder="Enter your first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lname">Last Name *</label>
+                    <input type="text" id="lname" name="lname" placeholder="Enter your last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="" disabled selected>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State</label>
+                    <input type="text" id="state" name="state" placeholder="Enter your state">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="Enter your city/location">
+                </div>
+
+                <div class="form-group-full">
+                    <label for="message">Your Message *</label>
+                    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <div class="form-group-full" style="text-align: center;">
+                    <button type="submit" class="submit-button" id="submitBtn">
+                        <span class="button-text">Send Message</span>
+                        <span class="loading-spinner" style="display: none;"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>THE BULLTOWER</h3>
+                    <p>A professional trading platform that helps you become a successful trader.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="margin-right: 10px;"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="trading-guide.html">Trading Guide</a></p>
+                    <p><a href="login.html">Market Analysis</a></p> 
+                    <p><a href="features.html">Features</a></p>
+                    <p><a href="contact.html">Support</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +91-87848-41243</p>
+                    <p><i class="fas fa-envelope"></i> rklogixtech@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 THE BULLTOWER. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+        })();
+
+        // Wait for DOM to be fully loaded
+        document.addEventListener("DOMContentLoaded", function() {
+            // Cache DOM elements
+            const menuToggle = document.getElementById("menuToggle");
+            const mainNav = document.getElementById("mainNav");
+            const body = document.body;
+            const navLinks = document.querySelectorAll('.box-details');
+            const contactForm = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // ========== MOBILE MENU FUNCTIONALITY ==========
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    toggleMobileMenu(mainNav, menuToggle, body);
+                });
+
+                document.addEventListener('click', function(e) {
+                    if (!mainNav.contains(e.target) && !menuToggle.contains(e.target)) {
+                        closeMobileMenu(mainNav, menuToggle, body);
+                    }
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                        closeMobileMenu(mainNav, menuToggle, body);
+                    }
+                });
+
+                let resizeTimer;
+                window.addEventListener('resize', function() {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(function() {
+                        if (window.innerWidth > 950) {
+                            closeMobileMenu(mainNav, menuToggle, body);
+                        }
+                    }, 250);
+                });
+            }
+
+            // ========== ACTIVE PAGE HIGHLIGHTING ==========
+            highlightActivePage(navLinks);
+
+            // ========== CONTACT FORM SUBMISSION ==========
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const buttonText = submitBtn.querySelector('.button-text');
+                    const loadingSpinner = submitBtn.querySelector('.loading-spinner');
+                    buttonText.style.display = 'none';
+                    loadingSpinner.style.display = 'inline-block';
+                    submitBtn.disabled = true;
+                    
+                    // Get form data
+                    const formData = {
+                        first_name: document.getElementById('fname').value,
+                        last_name: document.getElementById('lname').value,
+                        email: document.getElementById('email').value,
+                        gender: document.getElementById('gender').value,
+                        state: document.getElementById('state').value,
+                        location: document.getElementById('location').value,
+                        message: document.getElementById('message').value,
+                        to_email: 'rklogixtech@gmail.com' // Your email
+                    };
+
+
+                    
+                    // Send email using EmailJS
+                    emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formData)
+                        .then(function(response) {
+                            showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+                            contactForm.reset();
+                        })
+                        .catch(function(error) {
+                            showNotification('Failed to send message. Please try again.', 'error');
+                            console.error('EmailJS Error:', error);
+                        })
+                        .finally(function() {
+                            // Reset button state
+                            buttonText.style.display = 'inline';
+                            loadingSpinner.style.display = 'none';
+                            submitBtn.disabled = false;
+                        });
+                });
+            }
+
+            // ========== FORM INPUT PLACEHOLDER HANDLING ==========
+            const inputs = document.querySelectorAll('input[placeholder], textarea[placeholder]');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.borderColor = 'var(--primary-gold)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.borderColor = 'var(--border-color)';
+                });
+            });
+        });
+
+        // ========== HELPER FUNCTIONS ==========
+
+        // Toggle mobile menu
+        function toggleMobileMenu(mainNav, menuToggle, body) {
+            mainNav.classList.toggle("active");
+            const icon = menuToggle.querySelector('i');
+            
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                body.style.overflow = 'hidden';
+                body.classList.add('menu-open');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                body.style.overflow = '';
+                body.classList.remove('menu-open');
+            }
+        }
+
+        // Close mobile menu
+        function closeMobileMenu(mainNav, menuToggle, body) {
+            mainNav.classList.remove('active');
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+            body.style.overflow = '';
+            body.classList.remove('menu-open');
+        }
+
+        // Highlight active page in navigation
+        function highlightActivePage(navLinks) {
+            const currentPage = window.location.pathname.split('/').pop() || 'contact.html';
+            
+            navLinks.forEach(link => {
+                const linkHref = link.getAttribute('href');
+                if (linkHref === currentPage) {
+                    link.style.color = 'var(--primary-gold)';
+                    link.style.background = 'rgba(255, 215, 0, 0.1)';
+                    link.setAttribute('aria-current', 'page');
+                }
+            });
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s reverse';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 5000);
+        }
+
+        // ========== IMAGE ERROR HANDLING ==========
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                if (!this.src.includes('placeholder')) {
+                    this.src = 'https://via.placeholder.com/' + this.width + 'x' + this.height + '?text=Image+Not+Found';
+                }
+            });
+        });
+
+        // ========== ADD HOVER EFFECTS ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            const formContainer = document.querySelector('.main-container');
+            if (formContainer) {
+                formContainer.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                formContainer.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
